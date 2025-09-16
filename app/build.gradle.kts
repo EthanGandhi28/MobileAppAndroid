@@ -28,13 +28,15 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_22
+        targetCompatibility = JavaVersion.VERSION_22
     }
-    kotlinOptions {
-        jvmTarget = "11"
+    kotlin {
+        jvmToolchain (22) //Match this with the JavaVersion set in compileOptions
     }
+
     buildFeatures {
+        dataBinding = true
         compose = true
     }
 }
@@ -60,11 +62,10 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
-    implementation(libs.xmodule.z)
-    implementation(libs.bom)
-    implementation(libs.supabase.xmodule.z)
+    implementation(platform(libs.bom))
     implementation(libs.ktor.client.engine.z)
     implementation(libs.postgrest.kt)
     implementation(libs.auth.kt)
+    implementation(libs.supabase.postgrest.kt)
 
 }

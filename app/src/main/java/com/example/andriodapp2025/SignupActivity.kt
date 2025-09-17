@@ -56,7 +56,7 @@ class SignupActivity : AppCompatActivity() {
 
                     }
                     Log.v("SignupActivity", "About to create new user")
-                    val newUser: Map<String, Any> = supabase.postgrest
+                    val newUser = supabase.postgrest
                         .from("MyAppInfo")
                         .insert(
                             mapOf(
@@ -66,9 +66,9 @@ class SignupActivity : AppCompatActivity() {
                                 "city" to city
                             )
                         ) {
-                            //var returning = select()
+                            select()
                             //Log.v("SignupActivity", "Returning: $returning")
-                        }.decodeSingle()
+                        }.decodeSingle<MyAppInfo>()
 
                     Log.v("SignupActivity", "New User Created: $newUser")
                     Toast.makeText(this@SignupActivity, "New User Created!", Toast.LENGTH_SHORT)
@@ -76,6 +76,7 @@ class SignupActivity : AppCompatActivity() {
                     startActivity(Intent(this@SignupActivity, DisplayActivity::class.java))
                     finish()
                 } catch (e: Exception) {
+                    Log.e("SignupActivity", "Exception: $e")
                     Toast.makeText(this@SignupActivity, e.message, Toast.LENGTH_SHORT).show()
 
 

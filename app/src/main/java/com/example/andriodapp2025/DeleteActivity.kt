@@ -1,6 +1,8 @@
 package com.example.andriodapp2025
 
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -25,7 +27,7 @@ class DeleteActivity : AppCompatActivity() {
 
     private lateinit var supabase: SupabaseClient
 
-    private var emailToDelete: String? = null
+    //private var emailToDelete: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,7 +46,6 @@ class DeleteActivity : AppCompatActivity() {
             install(Postgrest)
         }
         binding.btnUpdate.setOnClickListener {
-
             lifecycleScope.launch {
                 try {
                     supabase.auth.currentUserOrNull()?.email?.let { email ->
@@ -64,12 +65,38 @@ class DeleteActivity : AppCompatActivity() {
                     ).show()
                     finish()
 
-                }
+                } ?:run {
+                        Toast.makeText(this@DeleteActivity, "No user logged in", Toast.LENGTH_SHORT).show()
+                    }
                 } catch (e: Exception) {
                     Toast.makeText(this@DeleteActivity, e.message, Toast.LENGTH_SHORT).show()
                 }
             }
         }
+
+        binding.btnLogout.setOnClickListener {
+            lifecycleScope.launch {
+                try {
+                    Log.d("DisplayActivity", "Logout button clicked. Attempting to sign out.")
+                    supabase.auth.signOut() // Perform Supabase sign out
+                    Toast.makeText(this@DeleteActivity, "Logged out successfully", Toast.LENGTH_SHORT).show()
+
+
+                    // Navigate to LoginActivity and clear back stack
+                    val intent = Intent(this@DeleteActivity, LoginActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    }
+                    startActivity(intent)
+                    finish() // Finish current activity (DisplayActivity)
+                    Log.d("DisplayActivity", "Navigated to LoginActivity.")
+
+
+                } catch (e: Exception) {
+                    Log.e("DisplayActivity", "Logout failed: ${e.message}", e)
+                    Toast.makeText(this@DeleteActivity, "Logout failed: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
+            }
+        } //end Logout Button Logic
 
 
     }

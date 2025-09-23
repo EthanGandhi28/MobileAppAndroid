@@ -8,7 +8,7 @@
     android:layout_height="match_parent"
     android:padding="16dp"
     android:background="@color/backgroundColor"
-    tools:context=".Login">
+    tools:context=".LoginActivity">
 
 <TextView
     android:layout_width="wrap_content"

@@ -40,6 +40,8 @@ class SignupActivity : AppCompatActivity() {
             install(Postgrest)
         }
 
+        binding.tvLoginTitleLink.setOnClickListener{startActivity(Intent(this, LoginActivity::class.java))}
+
         binding.btnSignup.setOnClickListener {
             val email = binding.etEmail.text.toString()
             val password = binding.etPassword.text.toString()
